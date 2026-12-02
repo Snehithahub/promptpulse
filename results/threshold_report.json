@@ -1,0 +1,44 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "phrasings": 100,
+  "paraphrase_pairs": 120,
+  "cross_intent_pairs": 4830,
+  "paraphrase_similarity_median": 0.82,
+  "cross_intent_similarity_max": 0.895,
+  "closest_cross_intent_pair": [
+    "What paperwork is required to activate my merchant account?",
+    "When will my merchant account be activated?"
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.8,
+      "paraphrase_pairs_matched_pct": 63.3,
+      "cross_intent_pairs_matched": 26
+    },
+    {
+      "threshold": 0.85,
+      "paraphrase_pairs_matched_pct": 33.3,
+      "cross_intent_pairs_matched": 3
+    },
+    {
+      "threshold": 0.88,
+      "paraphrase_pairs_matched_pct": 21.7,
+      "cross_intent_pairs_matched": 1
+    },
+    {
+      "threshold": 0.9,
+      "paraphrase_pairs_matched_pct": 11.7,
+      "cross_intent_pairs_matched": 0
+    },
+    {
+      "threshold": 0.92,
+      "paraphrase_pairs_matched_pct": 5.0,
+      "cross_intent_pairs_matched": 0
+    },
+    {
+      "threshold": 0.95,
+      "paraphrase_pairs_matched_pct": 0.8,
+      "cross_intent_pairs_matched": 0
+    }
+  ]
+}

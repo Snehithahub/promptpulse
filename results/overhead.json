@@ -1,0 +1,46 @@
+{
+  "requests_per_mode": 1000,
+  "warmup_per_mode": 50,
+  "python": "3.12.3",
+  "machine": "x86_64",
+  "date": "2026-12-02 12:32:56 IST",
+  "modes": {
+    "direct": {
+      "p50_ms": 0.236,
+      "p95_ms": 0.378,
+      "p99_ms": 0.524,
+      "mean_ms": 0.252
+    },
+    "proxy_no_trace": {
+      "p50_ms": 1.385,
+      "p95_ms": 2.456,
+      "p99_ms": 2.984,
+      "mean_ms": 1.537
+    },
+    "proxy": {
+      "p50_ms": 1.602,
+      "p95_ms": 3.122,
+      "p99_ms": 4.018,
+      "mean_ms": 1.78
+    },
+    "proxy_miss": {
+      "p50_ms": 3.61,
+      "p95_ms": 5.107,
+      "p99_ms": 7.176,
+      "mean_ms": 3.574
+    },
+    "proxy_hit": {
+      "p50_ms": 1.087,
+      "p95_ms": 1.428,
+      "p99_ms": 1.752,
+      "mean_ms": 1.134
+    }
+  },
+  "p50_overhead_vs_direct_ms": {
+    "proxy_no_trace": 1.149,
+    "proxy": 1.366,
+    "proxy_miss": 3.374,
+    "proxy_hit": 0.851
+  },
+  "tracing_p50_ms": 0.217
+}

@@ -1,0 +1,11 @@
+{
+  "cases": 40,
+  "correct": 40,
+  "by_expected_outcome": {
+    "no_score": "2/2",
+    "reject": "15/15",
+    "score": "23/23"
+  },
+  "malformed_replies_scored_anyway": 0,
+  "failures": []
+}

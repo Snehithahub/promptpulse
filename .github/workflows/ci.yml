@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:8.2.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      # Redis store tests (marker: redis) run against this service container.
+      PROMPTPULSE_TEST_REDIS_URL: redis://localhost:6379/0
+      # No LLM key in CI: tests use the MOCK upstream, scripted transports and a scripted judge.
+      LLM_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Test (unit, in-process API, Redis store)
+        run: uv run pytest -q
+
+      - name: Offline measurements (simulated LLM latency)
+        run: |
+          uv run python -m promptpulse.judge.parse_eval
+          uv run python -m promptpulse.overhead --requests 200 --warmup 20
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Start the stack (MOCK upstream)
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+
+      - name: Docker end-to-end tests
+        env:
+          PROMPTPULSE_E2E_URL: http://localhost:8510
+        run: uv run pytest -q -m docker
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
