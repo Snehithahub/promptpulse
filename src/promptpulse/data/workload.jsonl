@@ -1,0 +1,30 @@
+{"intent": "issue_refund", "queries": ["How do I issue a refund to a customer?", "What are the steps to refund a customer's payment?", "How can I give a customer their money back for an order?", "Walk me through refunding a payment to a buyer."]}
+{"intent": "refund_timeline", "queries": ["How long does a refund take to reach the customer?", "When will my customer receive the refunded amount?", "What is the typical time for a refund to be credited?", "How many days until a refund shows up in the customer's account?"]}
+{"intent": "partial_refund", "queries": ["Can I refund only part of a payment?", "Is it possible to do a partial refund?", "How do I refund a portion of an order amount?"]}
+{"intent": "settlement_cycle", "queries": ["When do I get my settlements?", "What is the settlement cycle for my payments?", "How soon after a payment is the money settled to my bank account?", "How long until captured payments are settled to me?"]}
+{"intent": "settlement_failed", "queries": ["Why did my settlement fail?", "My settlement was not credited, what went wrong?", "What causes a failed settlement to my bank account?"]}
+{"intent": "change_bank_account", "queries": ["How do I change the bank account linked for settlements?", "I want to update my settlement bank account details.", "How can I switch the bank account where payouts go?"]}
+{"intent": "payment_failed", "queries": ["Why did a customer's payment fail?", "What are common reasons for a failed payment?", "A customer says their payment didn't go through, why?", "How do I find out why a transaction failed?"]}
+{"intent": "payment_captured_vs_authorized", "queries": ["What is the difference between an authorized and a captured payment?", "Authorized vs captured payment, what does each mean?", "Explain payment authorization versus capture."]}
+{"intent": "auto_capture", "queries": ["How do I enable automatic capture of payments?", "Can payments be captured automatically?", "How do I turn on auto-capture?"]}
+{"intent": "webhook_setup", "queries": ["How do I set up webhooks for payment events?", "How can I configure a webhook to get notified about payments?", "What are the steps to add a webhook URL?", "How do I subscribe to payment event notifications?"]}
+{"intent": "webhook_signature", "queries": ["How do I verify a webhook signature?", "How can I validate that a webhook request is genuine?", "What is the process to check the webhook signature header?"]}
+{"intent": "api_keys", "queries": ["Where do I generate API keys?", "How do I create a new API key for my account?", "How can I get my API key and secret?"]}
+{"intent": "test_mode", "queries": ["How do I test payments without real money?", "Is there a sandbox or test mode for payments?", "How can I make test transactions?"]}
+{"intent": "kyc_documents", "queries": ["What documents are needed for account activation?", "Which KYC documents do I have to submit?", "What paperwork is required to activate my merchant account?", "List the documents needed for KYC verification."]}
+{"intent": "activation_time", "queries": ["How long does account activation take?", "When will my merchant account be activated?", "How much time does KYC review usually take?"]}
+{"intent": "transaction_fees", "queries": ["What are the transaction fees?", "How much do you charge per transaction?", "What is the pricing for processing payments?", "What percentage fee is deducted on each payment?"]}
+{"intent": "gst_invoice", "queries": ["Where can I download the GST invoice for fees?", "How do I get tax invoices for the charges deducted?", "How can I download my monthly fee invoice?"]}
+{"intent": "chargeback", "queries": ["What happens when a customer raises a chargeback?", "How should I respond to a chargeback?", "A customer disputed a payment with their bank, what do I do?", "How does the chargeback dispute process work?"]}
+{"intent": "chargeback_evidence", "queries": ["What evidence should I submit to contest a dispute?", "Which documents help win a chargeback?", "What proof do I need to fight a dispute?"]}
+{"intent": "payment_links", "queries": ["How do I create a payment link?", "Can I send customers a link to pay me?", "How do I share a payment link over WhatsApp or email?"]}
+{"intent": "payment_link_expiry", "queries": ["Can I set an expiry date on a payment link?", "How do I make a payment link expire?", "Is it possible for payment links to expire automatically?"]}
+{"intent": "subscriptions", "queries": ["How do I set up recurring payments for subscriptions?", "Can I charge customers automatically every month?", "How do I create a subscription plan for recurring billing?", "What do I need to collect recurring payments?"]}
+{"intent": "cancel_subscription", "queries": ["How do I cancel a customer's subscription?", "How can a subscription be stopped?", "What is the way to cancel recurring billing for a customer?"]}
+{"intent": "international_payments", "queries": ["How do I accept international payments?", "Can I receive payments from customers outside India?", "How do I enable international cards?"]}
+{"intent": "upi_payments", "queries": ["Do you support UPI payments?", "Can customers pay using UPI?", "How do I enable UPI as a payment method?"]}
+{"intent": "payouts", "queries": ["How do I send payouts to vendors?", "Can I transfer money to my suppliers' bank accounts?", "How do I make bulk payouts?"]}
+{"intent": "dashboard_access", "queries": ["How do I add a team member to the dashboard?", "How can I give my colleague access to the dashboard?", "How do I invite users and set their roles?"]}
+{"intent": "reset_password", "queries": ["How do I reset my dashboard password?", "I forgot my password, how do I reset it?", "What are the steps to change my login password?"]}
+{"intent": "two_factor", "queries": ["How do I enable two-factor authentication?", "Can I turn on 2FA for my account?", "How do I set up two-step verification for login?"]}
+{"intent": "export_reports", "queries": ["How do I export transaction reports?", "Can I download a report of all my payments?", "How do I get a CSV of my transactions for last month?", "Where can I download settlement reports?"]}

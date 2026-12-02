@@ -1,0 +1,40 @@
+{"id": "f-clean", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"Refunds take 5-7 days\", \"supported\": true}, {\"claim\": \"Refunds are free\", \"supported\": false}, {\"claim\": \"Refunds go to the source account\", \"supported\": true}]}", "expect": "score", "score": 0.6666666666666666}
+{"id": "f-fenced-json", "metric": "faithfulness", "text": "```json\n{\"claims\": [{\"claim\": \"Refunds take 5-7 days\", \"supported\": true}, {\"claim\": \"Refunds are free\", \"supported\": false}, {\"claim\": \"Refunds go to the source account\", \"supported\": true}]}\n```", "expect": "score", "score": 0.6666666666666666}
+{"id": "f-fenced-plain", "metric": "faithfulness", "text": "```\n{\"claims\": [{\"claim\": \"Refunds take 5-7 days\", \"supported\": true}, {\"claim\": \"Refunds are free\", \"supported\": false}, {\"claim\": \"Refunds go to the source account\", \"supported\": true}]}\n```", "expect": "score", "score": 0.6666666666666666}
+{"id": "f-prose-around", "metric": "faithfulness", "text": "Here is my evaluation:\n{\"claims\": [{\"claim\": \"Refunds take 5-7 days\", \"supported\": true}, {\"claim\": \"Refunds are free\", \"supported\": false}, {\"claim\": \"Refunds go to the source account\", \"supported\": true}]}\nLet me know if you need more.", "expect": "score", "score": 0.6666666666666666}
+{"id": "f-trailing-comma", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": true,}, {\"claim\": \"b\", \"supported\": false},]}", "expect": "score", "score": 0.5}
+{"id": "f-python-bools", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": True}, {\"claim\": \"b\", \"supported\": False}], \"note\": None}", "expect": "score", "score": 0.5}
+{"id": "f-yes-no", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": \"yes\"}, {\"claim\": \"b\", \"supported\": \"no\"}, {\"claim\": \"c\", \"supported\": \"Yes\"}]}", "expect": "score", "score": 0.6666666666666666}
+{"id": "f-verdict-words", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": \"supported\"}, {\"claim\": \"b\", \"supported\": \"not supported\"}]}", "expect": "score", "score": 0.5}
+{"id": "f-alias-statements-verdict", "metric": "faithfulness", "text": "{\"statements\": [{\"statement\": \"a\", \"verdict\": 1}, {\"statement\": \"b\", \"verdict\": 1}, {\"statement\": \"c\", \"verdict\": 0}, {\"statement\": \"d\", \"verdict\": 1}]}", "expect": "score", "score": 0.75}
+{"id": "f-no-claims", "metric": "faithfulness", "text": "{\"claims\": []}", "expect": "no_score", "score": null}
+{"id": "f-braces-in-string", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"the API returns {\\\"status\\\": \\\"ok\\\"}\", \"supported\": true}]}", "expect": "score", "score": 1.0}
+{"id": "f-two-objects", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": false}]}\n{\"claims\": [{\"claim\": \"a\", \"supported\": true}]}", "expect": "score", "score": 0.0}
+{"id": "f-truncated", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"Refunds take 5-7 days\", \"supported\": tr", "expect": "reject", "score": null}
+{"id": "f-prose-only", "metric": "faithfulness", "text": "The answer is mostly faithful to the context.", "expect": "reject", "score": null}
+{"id": "f-empty", "metric": "faithfulness", "text": "", "expect": "reject", "score": null}
+{"id": "f-top-level-array", "metric": "faithfulness", "text": "[{\"claim\": \"a\", \"supported\": true}]", "expect": "reject", "score": null}
+{"id": "f-missing-field", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\"}]}", "expect": "reject", "score": null}
+{"id": "f-maybe", "metric": "faithfulness", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": \"maybe\"}]}", "expect": "reject", "score": null}
+{"id": "f-single-quotes", "metric": "faithfulness", "text": "{'claims': [{'claim': 'a', 'supported': true}]}", "expect": "reject", "score": null}
+{"id": "f-wrong-schema", "metric": "faithfulness", "text": "{\"score\": 0.8, \"reason\": \"looks faithful\"}", "expect": "reject", "score": null}
+{"id": "r-clean-5", "metric": "answer_relevance", "text": "{\"reason\": \"direct answer\", \"rating\": 5, \"noncommittal\": false}", "expect": "score", "score": 1.0}
+{"id": "r-clean-1", "metric": "answer_relevance", "text": "{\"reason\": \"unrelated\", \"rating\": 1, \"noncommittal\": false}", "expect": "score", "score": 0.0}
+{"id": "r-slash-rating", "metric": "answer_relevance", "text": "{\"reason\": \"minor gaps\", \"rating\": \"4/5\"}", "expect": "score", "score": 0.75}
+{"id": "r-decimal-rating", "metric": "answer_relevance", "text": "{\"rating\": \"3.4\", \"reason\": \"partial\"}", "expect": "score", "score": 0.5}
+{"id": "r-score-alias", "metric": "answer_relevance", "text": "{\"score\": 3, \"reason\": \"partial\"}", "expect": "score", "score": 0.5}
+{"id": "r-out-of-range-high", "metric": "answer_relevance", "text": "{\"rating\": 7, \"reason\": \"great\"}", "expect": "score", "score": 1.0}
+{"id": "r-out-of-range-low", "metric": "answer_relevance", "text": "{\"rating\": 0, \"reason\": \"bad\"}", "expect": "score", "score": 0.0}
+{"id": "r-noncommittal", "metric": "answer_relevance", "text": "{\"rating\": 4, \"reason\": \"hedges\", \"noncommittal\": \"yes\"}", "expect": "score", "score": 0.0}
+{"id": "r-fenced-prose", "metric": "answer_relevance", "text": "Sure!\n```json\n{\"reason\": \"ok\", \"rating\": 4, \"noncommittal\": false,}\n```\nDone.", "expect": "score", "score": 0.75}
+{"id": "r-word-rating", "metric": "answer_relevance", "text": "{\"rating\": \"high\", \"reason\": \"good\"}", "expect": "reject", "score": null}
+{"id": "r-missing-rating", "metric": "answer_relevance", "text": "{\"reason\": \"good\"}", "expect": "reject", "score": null}
+{"id": "r-bool-rating", "metric": "answer_relevance", "text": "{\"rating\": true, \"reason\": \"good\"}", "expect": "reject", "score": null}
+{"id": "r-prose", "metric": "answer_relevance", "text": "Rating: 4. The answer addresses the question.", "expect": "reject", "score": null}
+{"id": "c-clean", "metric": "context_recall", "text": "{\"statements\": [{\"statement\": \"Settlements are T+2\", \"attributed\": true}, {\"statement\": \"Holidays delay them\", \"attributed\": false}, {\"statement\": \"Banks credit by 9am\", \"attributed\": true}]}", "expect": "score", "score": 0.6666666666666666}
+{"id": "c-alias-claims-supported", "metric": "context_recall", "text": "{\"claims\": [{\"claim\": \"a\", \"supported\": true}, {\"claim\": \"b\", \"supported\": true}]}", "expect": "score", "score": 1.0}
+{"id": "c-no-statements", "metric": "context_recall", "text": "{\"statements\": []}", "expect": "no_score", "score": null}
+{"id": "c-trailing-comma-fenced", "metric": "context_recall", "text": "```json\n{\"statements\": [{\"statement\": \"a\", \"attributed\": false},]}\n```", "expect": "score", "score": 0.0}
+{"id": "c-truncated", "metric": "context_recall", "text": "{\"statements\": [{\"statement\": \"a\", \"attributed\": true}", "expect": "reject", "score": null}
+{"id": "c-partially", "metric": "context_recall", "text": "{\"statements\": [{\"statement\": \"a\", \"attributed\": \"partially\"}]}", "expect": "reject", "score": null}
+{"id": "c-null-list", "metric": "context_recall", "text": "{\"statements\": null}", "expect": "reject", "score": null}
